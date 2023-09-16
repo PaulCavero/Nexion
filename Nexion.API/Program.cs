@@ -1,4 +1,5 @@
 using Nexion.API.Services.Bills;
+using Nexion.API.Services.ClienBills;
 using Nexion.API.Services.Clients;
 using Nexion.Broker.Loggings;
 using Nexion.Data;
@@ -24,6 +25,7 @@ builder.Services.AddLogging();
 builder.Services.AddTransient<ILoggingBroker, LoggingBroker>();
 builder.Services.AddTransient<IClientService, ClientService>();
 builder.Services.AddTransient<IBillService, BillService>();
+builder.Services.AddTransient<IClientBillService, ClientBillService>();
 builder.Services.AddSwaggerGen();
 
 builder.Host.UseSerilog();

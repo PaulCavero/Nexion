@@ -39,8 +39,8 @@ namespace Nexion.API.Services.Clients
         {
             try
             {
-                IEnumerable<Client> Permissions = unitOfWork.ClientRepository.Get();
-                return Permissions.AsQueryable<Client>();
+                IEnumerable<Client> clients = unitOfWork.ClientRepository.Get();
+                return clients.AsQueryable<Client>();
             }
             catch (Exception ex)
             {

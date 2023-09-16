@@ -39,8 +39,8 @@ namespace Nexion.API.Services.Bills
         {
             try
             {
-                IEnumerable<Bill> permissions = unitOfWork.BillRepository.Get();
-                return permissions.AsQueryable<Bill>();
+                IEnumerable<Bill> bills = unitOfWork.BillRepository.Get();
+                return bills.AsQueryable<Bill>();
             }
             catch (Exception ex)
             {
@@ -107,16 +107,6 @@ namespace Nexion.API.Services.Bills
             }
             return Task.CompletedTask;
         }
-
-        //public static BillDTO ToBillDTO(Bill bill)
-        //{
-        //    if (bill == null) { return new BillDTO(); }
-        //    return new BillDTO
-        //    {
-        //        Period = bill.Period,
-        //        Category = bill.Category
-        //    };
-        //}
 
         public static Bill ToBill(int billId, BillDTO billDTO)
         {

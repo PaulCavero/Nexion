@@ -1,5 +1,6 @@
 ﻿using Nexion.Data.Models.Bills;
 using Nexion.Data.Models.Clients;
+using System.Text.Json.Serialization;
 
 namespace Nexion.Data.Models.ClientBills;
 
@@ -16,8 +17,9 @@ public partial class ClientBill
     public string State { get; set; } = null!;
 
     public DateTime? InvoicePaid { get; set; }
-
+    [JsonIgnore]
     public virtual Bill IdBillNavigation { get; set; } = null!;
+    [JsonIgnore]
 
     public virtual Client IdClientNavigation { get; set; } = null!;
 }

@@ -49,11 +49,11 @@ namespace Nexion.API.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutBill(int id,BillDTO Bill)
+        public async Task<IActionResult> PutBill(int id,BillDTO bill)
         {
             try
             {
-                await this.billService.ModifyBillAsync(id,Bill);
+                await this.billService.ModifyBillAsync(id,bill);
                 return Ok();
             }
             catch (Exception ex)
@@ -63,11 +63,11 @@ namespace Nexion.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<BillDTO>> PostBill(BillDTO Bill)
+        public async Task<ActionResult<BillDTO>> PostBill(BillDTO bill)
         {
             try
             {
-                await this.billService.AddBillAsync(Bill);
+                await this.billService.AddBillAsync(bill);
                 return Ok();
             }
             catch (Exception ex)
