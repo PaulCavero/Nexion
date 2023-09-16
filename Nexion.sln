@@ -5,6 +5,12 @@ VisualStudioVersion = 17.5.33530.505
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexion.API", "Nexion.API\Nexion.API.csproj", "{34C35C50-A9CB-4101-8202-5FD344D4921E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexion.Broker", "Nexion.Broker\Nexion.Broker.csproj", "{DA05030E-CAA3-4D3F-BE70-31F59065C066}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexion.Data", "Nexion.Data\Nexion.Data.csproj", "{4F40AA23-E119-4943-8696-B0B96E1C754C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexion.Util", "Nexion.Util\Nexion.Util.csproj", "{832A0817-0BBA-47A0-9227-88C82CB3AA9D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +21,18 @@ Global
 		{34C35C50-A9CB-4101-8202-5FD344D4921E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{34C35C50-A9CB-4101-8202-5FD344D4921E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{34C35C50-A9CB-4101-8202-5FD344D4921E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA05030E-CAA3-4D3F-BE70-31F59065C066}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA05030E-CAA3-4D3F-BE70-31F59065C066}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA05030E-CAA3-4D3F-BE70-31F59065C066}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA05030E-CAA3-4D3F-BE70-31F59065C066}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F40AA23-E119-4943-8696-B0B96E1C754C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F40AA23-E119-4943-8696-B0B96E1C754C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F40AA23-E119-4943-8696-B0B96E1C754C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F40AA23-E119-4943-8696-B0B96E1C754C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{832A0817-0BBA-47A0-9227-88C82CB3AA9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{832A0817-0BBA-47A0-9227-88C82CB3AA9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{832A0817-0BBA-47A0-9227-88C82CB3AA9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{832A0817-0BBA-47A0-9227-88C82CB3AA9D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
