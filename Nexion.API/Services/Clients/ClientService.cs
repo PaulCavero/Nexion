@@ -5,7 +5,7 @@ using Nexion.Data.UnitOfWork;
 
 namespace Nexion.API.Services.Clients
 {
-    public class ClientService : IClientService
+    public partial class ClientService : IClientService
     {
         private readonly IUnitOfWork unitOfWork;
         private readonly ILoggingBroker loggingBroker;
@@ -25,6 +25,11 @@ namespace Nexion.API.Services.Clients
                 unitOfWork.ClientRepository.Insert(ToClient(0,clientDTO));
                 unitOfWork.Save();
             }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
+            }
             catch (Exception ex)
             {
                 string errorMessage = $"An error occurred using insert a AddClientAsync.";
@@ -42,6 +47,11 @@ namespace Nexion.API.Services.Clients
                 IEnumerable<Client> clients = unitOfWork.ClientRepository.Get();
                 return clients.AsQueryable<Client>();
             }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
+            }
             catch (Exception ex)
             {
                 string errorMessage = $"An error occurred using RetrieveAllClient.";
@@ -57,6 +67,11 @@ namespace Nexion.API.Services.Clients
                 Client client = unitOfWork.ClientRepository.GetByID(clientId);
 
                 return new ValueTask<Client>(client);
+            }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
             }
             catch (Exception ex)
             {
@@ -74,6 +89,11 @@ namespace Nexion.API.Services.Clients
 
                 unitOfWork.ClientRepository.Update(ToClient(id, clientDTO));
                 unitOfWork.Save();
+            }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
             }
             catch (Exception ex)
             {
@@ -95,6 +115,11 @@ namespace Nexion.API.Services.Clients
                 unitOfWork.Save();
 
             }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
+            }
             catch (Exception ex)
             {
                 string errorMessage = $"An error occurred using RemoveClientByIdAsync.";
@@ -104,7 +129,7 @@ namespace Nexion.API.Services.Clients
             return Task.CompletedTask;
         }
 
-        public static Client ToClient(int id, ClientDTO clientDTO)
+        public static Client ToClient(int id, ClientDTO? clientDTO)
         {
             if (clientDTO == null) { return new Client(); }
             return new Client
@@ -112,24 +137,6 @@ namespace Nexion.API.Services.Clients
                 Id= id,
                 Name = clientDTO.Name,
             };
-        }
-
-        private static void ValidateClientIsNull(ClientDTO clientDTO)
-        {
-            if (clientDTO is null)
-            {
-                throw new ArgumentNullException
-                            ("Client", "The Instance of Client cannot be null.");
-            }
-        }
-
-        private static void ValidateClientExist(Client client)
-        {
-            if (client is null)
-            {
-                throw new ArgumentNullException
-                            ("Client", "The Instance of Client cannot befound on DataBase.");
-            }
         }
     }
 }

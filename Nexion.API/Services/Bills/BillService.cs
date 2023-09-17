@@ -5,7 +5,7 @@ using Nexion.Data.UnitOfWork;
 
 namespace Nexion.API.Services.Bills
 {
-    public class BillService : IBillService
+    public partial class BillService : IBillService
     {
         private readonly IUnitOfWork unitOfWork;
         private readonly ILoggingBroker loggingBroker;
@@ -22,8 +22,18 @@ namespace Nexion.API.Services.Bills
             {
                 ValidateBillIsNull(billDTO);
 
+                IEnumerable<Bill> bills = unitOfWork.BillRepository.Get
+                    (x => x.Category == billDTO.Category && x.Period==billDTO.Period);
+
+                ValidateBillAlreadyExist(bills.FirstOrDefault());
+
                 unitOfWork.BillRepository.Insert(ToBill(0,billDTO));
                 unitOfWork.Save();
+            }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
             }
             catch (Exception ex)
             {
@@ -42,6 +52,11 @@ namespace Nexion.API.Services.Bills
                 IEnumerable<Bill> bills = unitOfWork.BillRepository.Get();
                 return bills.AsQueryable<Bill>();
             }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
+            }
             catch (Exception ex)
             {
                 string errorMessage = $"An error occurred using RetrieveAllBill.";
@@ -57,6 +72,11 @@ namespace Nexion.API.Services.Bills
                 Bill bill = unitOfWork.BillRepository.GetByID(billId);
 
                 return new ValueTask<Bill>(bill);
+            }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
             }
             catch (Exception ex)
             {
@@ -77,6 +97,11 @@ namespace Nexion.API.Services.Bills
                 
                 unitOfWork.BillRepository.Update(ToBill(billId, billDTO));
                 unitOfWork.Save();
+            }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
             }
             catch (Exception ex)
             {
@@ -99,6 +124,11 @@ namespace Nexion.API.Services.Bills
                 unitOfWork.Save();
 
             }
+            catch (ArgumentException ex)
+            {
+                this.loggingBroker.LogError(ex);
+                throw new ArgumentException(ex.Message, ex);
+            }
             catch (Exception ex)
             {
                 string errorMessage = $"An error occurred using RemoveBillByIdAsync.";
@@ -108,7 +138,7 @@ namespace Nexion.API.Services.Bills
             return Task.CompletedTask;
         }
 
-        public static Bill ToBill(int billId, BillDTO billDTO)
+        public static Bill ToBill(int billId, BillDTO? billDTO)
         {
             if (billDTO == null) { return new Bill(); }
             return new Bill
@@ -118,25 +148,5 @@ namespace Nexion.API.Services.Bills
                 Category = billDTO.Category
             };
         }
-
-        private static void ValidateBillIsNull(BillDTO billDTO)
-        {
-            if (billDTO is null)
-            {
-                throw new ArgumentNullException
-                            ("Bill", "The Instance of Bill cannot be null.");
-            }
-        }
-
-        private static void ValidateBillExist(Bill bill)
-        {
-
-            if (bill is null)
-            {
-                throw new ArgumentNullException
-                            ("Bill", "The Instance of Bill cannot befound on DataBase.");
-            }
-        }
-
     }
 }
