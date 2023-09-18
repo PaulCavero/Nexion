@@ -128,15 +128,5 @@ namespace Nexion.API.Services.Clients
             }
             return Task.CompletedTask;
         }
-
-        public static Client ToClient(int id, ClientDTO? clientDTO)
-        {
-            if (clientDTO == null) { return new Client(); }
-            return new Client
-            {
-                Id= id,
-                Name = clientDTO.Name,
-            };
-        }
     }
 }

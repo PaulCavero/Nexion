@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Nexion.API.Services.Bills;
 using Nexion.API.Services.ClienBills;
 using Nexion.API.Services.Clients;
@@ -31,6 +32,11 @@ builder.Services.AddSwaggerGen();
 builder.Host.UseSerilog();
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var dataContext = scope.ServiceProvider.GetRequiredService<NexionContext>();
+    dataContext.Database.EnsureCreated();
+}
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

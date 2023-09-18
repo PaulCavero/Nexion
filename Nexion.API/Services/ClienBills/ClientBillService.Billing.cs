@@ -105,7 +105,7 @@ namespace Nexion.API.Services.ClienBills
                 ValidateClientBillIsAlreadyExist(clientsBills.FirstOrDefault());
 
                 unitOfWork.ClientBillRepository
-                    .Insert(ToPayPendingBill(0
+                    .Insert(ToPendingBill(0
                     , toPayDTO
                     , bills.FirstOrDefault().Id));
                 unitOfWork.Save();

@@ -137,16 +137,5 @@ namespace Nexion.API.Services.Bills
             }
             return Task.CompletedTask;
         }
-
-        public static Bill ToBill(int billId, BillDTO? billDTO)
-        {
-            if (billDTO == null) { return new Bill(); }
-            return new Bill
-            {
-                Id=billId,
-                Period = billDTO.Period,
-                Category = billDTO.Category
-            };
-        }
     }
 }

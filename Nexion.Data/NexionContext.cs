@@ -3,6 +3,7 @@ using Microsoft.Extensions.Options;
 using Nexion.Data.Models.Bills;
 using Nexion.Data.Models.ClientBills;
 using Nexion.Data.Models.Clients;
+using Nexion.Data.Models.Common;
 using Nexion.Util.Configurations;
 
 namespace Nexion.Data
@@ -25,9 +26,23 @@ namespace Nexion.Data
         {
             optionsBuilder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
             string connectionString = this.options.Value.DefaultConnection;
-            optionsBuilder.UseSqlServer(connectionString);
+            optionsBuilder.UseSqlite(connectionString);
         }
 
+        public override int SaveChanges()
+        {
+            foreach (var entry in base.ChangeTracker.Entries<BaseEntity>()
+                .Where(q => q.State == EntityState.Added || q.State == EntityState.Modified))
+            {
+                entry.Entity.DateModified = DateTime.Now;
+
+                if (entry.State == EntityState.Added)
+                {
+                    entry.Entity.DateCreated = DateTime.Now;
+                }
+            }
+            return base.SaveChanges();
+        }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Bill>(entity =>
@@ -80,6 +95,8 @@ namespace Nexion.Data
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK__Client_Bi__id_Cl__3D5E1FD2");
             });
+
+            modelBuilder.Seed();
 
             OnModelCreatingPartial(modelBuilder);
         }
